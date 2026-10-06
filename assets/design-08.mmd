@@ -1,0 +1,23 @@
+sequenceDiagram
+  participant E as Verified engagement evidence
+  participant D as Dataset review
+  participant K as Scoped retrieval memory
+  participant T as Isolated trainer
+  participant V as Held-out evaluator
+  participant R as Model registry
+  participant M as Model gateway
+  E->>D: Outcomes, failures and independent labels
+  D->>D: Rights, secret filtering and family/time split
+  D->>K: Reviewed lessons with provenance and access scope
+  D->>T: Versioned role dataset and teacher receipts
+  T-->>V: Candidate weights and full training manifest
+  V->>V: Role, closed-loop and contamination tests
+  V->>V: Quantize and recheck exact serving artifact
+  alt All release gates pass
+    V->>R: Raw evaluation receipts and accepted fingerprint
+    R->>M: Canary frozen role bundle
+    M-->>R: Measured health and regression results
+    R->>M: Promote or rollback complete bundle
+  else Capability or regression failure
+    V-->>R: Rejected candidate, current release stays pinned
+  end

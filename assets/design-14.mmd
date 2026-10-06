@@ -1,0 +1,24 @@
+sequenceDiagram
+  participant T as Workflow activity
+  participant P as RDS budget ledger
+  participant M as Model/worker/provider
+  participant R as Native reconciliation adapter
+  T->>P: Reserve maximum usage with stable logical idempotency key
+  P->>P: Conditional transaction checks spent plus outstanding reservations
+  alt Existing reservation key
+    P-->>T: Return same reservation ID and remaining state
+  else Limit would be exceeded
+    P-->>T: Deny before dispatch
+  else Capacity available
+    P-->>T: Commit reservation ID
+    T->>M: Dispatch using reservation and operation token
+    alt Usage receipt received
+      M-->>T: Actual tokens/runtime/provider receipt
+      T->>P: Settle actual amount and release unused balance
+    else Provider outcome ambiguous
+      T->>P: Keep full conservative reservation outstanding
+      T->>R: Reconcile native operation and actual usage
+      R-->>T: Verified usage or still unknown
+      T->>P: Settle/release only after verified reconciliation
+    end
+  end

@@ -1,0 +1,29 @@
+sequenceDiagram
+  participant T as Temporal activity
+  participant P as Operation ledger
+  participant J as Independent revocation/effect journal
+  participant B as Host broker
+  participant W as Native operation
+  participant G as External gateway
+  T->>P: Commit intent and operation epoch
+  T->>B: Dispatch operation ID
+  B->>W: Start once for this logical operation
+  W--xB: Receipt lost or broker disconnected
+  T->>P: Inspect operation instead of blind retry
+  P-->>T: UNKNOWN_EFFECT
+  T->>B: Reconcile native ID or target state
+  alt Cancellation or scope revoked
+    P->>J: Persist deny-only revocation record first
+    J-->>P: Durable revocation sequence/epoch
+    P->>P: Commit terminal tombstone and revocation epoch
+    P->>G: Revoke active route and reject renewal
+    G->>G: Independent lease expiry closes established flows
+    B->>W: Stop owned resources and inspect native quiescence
+    B-->>P: Cleanup evidence or tracked debt
+    Note over P,J: API reports revocation_committed only after both stores acknowledge, partial failure stays pending and dispatch fails closed
+  else Reconciliation available
+    W-->>B: Observed native completion or no-effect evidence
+    B-->>P: Resolve with independent evidence
+  else Outcome cannot be established
+    B-->>P: Needs review, execution remains held
+  end

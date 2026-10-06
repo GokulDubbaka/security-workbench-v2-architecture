@@ -1,0 +1,72 @@
+sequenceDiagram
+  participant O as Operator
+  participant A as API
+  participant L as RDS run ledger
+  participant J as Independent effect journal
+  participant T as Temporal
+  participant W as Q1 quantum red-team profile
+  participant C as Classical optimizer
+  participant Q as Braket or separate Leap adapter
+  participant E as QDK resource estimator
+  participant P as PQC interoperability fixtures
+  participant V as Original-constraint verifier
+  participant B as Budget reservation ledger
+  participant X as S3 quarantine bucket
+  participant F as Trusted evidence finalizer
+  participant S as S3 final evidence store
+  O->>A: Submit quantum assessment with idempotency key
+  A->>L: Commit run ID frozen problem hash budget and evidence revision
+  A->>J: Commit matching run intent before optional external submission
+  L-->>A: Existing run for duplicate key or new run ID
+  A-->>O: Stable run identity and status
+  L->>T: Outbox starts stable workflow ID
+  T->>W: Deliver run ID and frozen input references
+  opt Quantum cryptographic risk objective
+    W->>E: Estimate resources from program hash or validated logical counts and assumptions
+    E-->>W: Assumption-bound resource and runtime estimates
+    W->>P: Run selected synthetic-key interoperability fixtures
+    P-->>W: Provider and negotiation evidence
+  end
+  W->>C: Solve exact same candidate problem classically
+  C-->>W: Baseline schedule and metrics
+  opt Optional quantum comparison enabled
+    W->>B: Reserve maximum provider cost with stable iteration key
+    alt Reservation approved
+      B-->>W: Reservation ID
+      W->>L: Commit provider intent token and parameter-iteration ID
+      W->>J: Commit matching provider intent and canonical digest
+      W->>Q: Submit frozen problem using selected provider
+      alt Response lost or worker restarted
+        W->>L: Load original intent and client token, retain full reservation
+        W->>Q: Read-only reconcile using qualified provider semantics
+        Q-->>W: Existing task state or unresolved submission
+      else Submission accepted
+        Q-->>W: Native task ARN and execution mode
+      end
+      opt Native task identity established
+        W->>L: Append returned or reconciled provider task ARN
+        W->>J: Append native provider task ARN and result identity
+      end
+      alt Result established
+        Q-->>W: Candidate result with device or solver metadata
+        W->>B: Settle verified actual usage
+      else Still unknown
+        W->>L: Retain UNKNOWN_EFFECT and full cost reservation
+      end
+    else Reservation denied
+      B-->>W: Do not submit, preserve classical baseline only
+    end
+  end
+  W->>V: Candidate plus original constraints and current graph revision
+  V-->>W: Feasible candidate or rejection
+  W->>X: Upload exact inputs baseline provider receipts and result to quarantine
+  X-->>F: Exact quarantine object version
+  F->>X: Verify full bytes, model hash and provenance
+  F->>S: Write immutable final evidence object
+  S-->>F: Final version ID and full-byte hash
+  F->>J: Append final evidence identity and provider receipt
+  J-->>F: Durable receipt acknowledged
+  F->>L: Commit final evidence reference and verified result
+  L-->>T: Committed reportable result
+  T-->>A: Candidate schedule for ordinary workflow review
+  A-->>O: Classical and optional backend comparison with mode and cost

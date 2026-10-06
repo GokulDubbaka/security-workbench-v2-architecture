@@ -1,0 +1,27 @@
+sequenceDiagram
+  participant O as Operator
+  participant T as Temporal workflow
+  participant C as SharpHound or AzureHound collector
+  participant G as Versioned identity graph
+  participant M3 as M3 Sandbox Exploitation LLM
+  participant M4 as M4 Real-World Exploitation LLM
+  participant B as AWS operation broker
+  participant W as EC2 sandbox or target worker
+  participant V as Independent verifier
+  participant R as Report service
+  O->>T: Start AD or Entra assessment objective
+  T->>C: Collect within engagement identity and asset scope
+  C-->>G: Raw archive and parser-bound relationships
+  G->>G: Type identity plane and preserve unknown or conflicting edges
+  G-->>M3: Sandbox hypotheses and required fidelity properties
+  M3->>B: Proposed sandbox exploitation operation
+  B->>W: Launch or reuse isolated self-managed AD twin
+  W-->>V: Native operation evidence and sandbox state
+  V->>G: Sandbox result with twin revision
+  G-->>M4: Current real-target graph and separate objective
+  M4->>B: Proposed real-world exploitation operation
+  B->>W: Dispatch new target operation ID and environment binding
+  W-->>V: Native target receipt and telemetry references
+  V->>G: Confirmed refuted or inconclusive identity outcome
+  G->>R: Findings plus principals relationships evidence and cleanup state
+  R-->>O: AD/Entra report with environment-specific coverage

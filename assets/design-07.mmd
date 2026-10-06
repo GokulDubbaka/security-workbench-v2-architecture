@@ -1,0 +1,20 @@
+sequenceDiagram
+  participant M as M1 Manager
+  participant F as M6 Frontier interface
+  participant D as Local disclosure filter
+  participant P as Frontier provider
+  participant C as M5 Critic
+  participant T as Coordinator
+  M->>F: Stuck hypothesis, evidence IDs and distinct failed attempts
+  F->>D: Precise question plus minimal technical bundle
+  D->>D: Scope, secret canaries, disclosure class and budget
+  alt Approved outbound content
+    D->>P: Provider-specific API request
+    P-->>D: Advice or explicit unavailable/refused response
+    D-->>F: Recorded request/response identity and costs
+    F->>C: Structured new hypotheses with assumptions
+    C->>T: Proposed local discriminating test
+    T->>T: Normal applicability and capability checks
+  else Disclosure or budget rejected
+    D-->>M: Local or manual continuation, recorded limitation
+  end

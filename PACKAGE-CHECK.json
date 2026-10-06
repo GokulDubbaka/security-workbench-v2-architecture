@@ -1,0 +1,8 @@
+{
+  "archive": "SECURITY-WORKBENCH-V2-ARCHITECTURE.zip",
+  "members": 61,
+  "bytes": 2629273,
+  "sha256": "002083c5cbc5e1882471e72537d355b3176a2c7e0dee87c942209b7d997ce1e1",
+  "zip_integrity": "PASS",
+  "contents": "AWS architecture and implementation contract with rendered diagrams; not an executable application or production qualification"
+}

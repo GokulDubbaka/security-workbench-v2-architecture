@@ -1,0 +1,20 @@
+sequenceDiagram
+  participant O as Recovery operator
+  participant R as Matched recovery set
+  participant P as Ledger and Temporal stores
+  participant B as Broker journals and revocations
+  participant G as Gateway
+  participant T as Durable coordinator
+  O->>G: Freeze new execution and close old grants
+  O->>R: Verify backup marker, hashes and key recovery
+  R->>P: Restore matched ledger, history and evidence references
+  O->>B: Fence pre-restore identities and epochs
+  B-->>P: External effect and revocation journal reconciliation
+  P->>P: Rebuild projections and identify missing evidence
+  alt Unknown effects or inconsistent generation
+    P-->>O: Keep affected dispatch frozen
+  else Recovery invariants pass
+    O->>T: Resume replay with current release and scope
+    T->>B: Fresh grants for reconciled operations only
+    B->>G: Current destination and lease policy
+  end

@@ -1,0 +1,29 @@
+sequenceDiagram
+  participant T as Durable coordinator
+  participant M as M1 Manager
+  participant R as M2 Recon
+  participant G as Evidence graph
+  participant C as M5 Critic
+  participant S as M3 Sandbox Exploitation LLM
+  participant L as M4 Real-World Exploitation LLM
+  participant B as AWS operation broker
+  participant V as Independent verifier
+  T->>M: Objective plus frozen role and graph snapshot
+  M->>T: Bounded child task proposal
+  T->>R: Scoped evidence extraction task
+  R->>G: Provenance-bound assertion candidates
+  G-->>M: Accepted observations, conflicts and unknowns
+  M->>C: Competing hypotheses and supporting evidence
+  C-->>M: Missing evidence and falsification test
+  M->>T: Typed experiment proposal
+  alt Sandbox hypothesis
+    T->>S: Sandbox graph and twin task
+    S->>T: Exploitation proposal and prerequisites
+  else Real-world exploitation objective
+    T->>L: Current target evidence and objective
+    L->>T: Exploitation proposal and expected observation
+  end
+  T->>B: Environment and operation applicability check
+  B-->>V: Native receipts and independent sensor inputs
+  V->>G: Environment-bound result and evidence
+  G-->>M: New revision, reevaluate next action or stop

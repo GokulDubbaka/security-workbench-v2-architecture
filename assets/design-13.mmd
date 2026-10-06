@@ -1,0 +1,19 @@
+sequenceDiagram
+  participant O as Engagement operator
+  participant A as API
+  participant P as RDS domain ledger
+  participant T as Temporal workflow
+  participant B as AWS operation broker
+  O->>A: PUT profile with expected revision and idempotency key
+  A->>P: Compare-and-swap complete per-family profile
+  alt Revision conflict or impact exceeds scope ceiling
+    P-->>A: Conflict with current revision or scope ceiling
+    A-->>O: Reject, return current revision
+  else Profile accepted
+    P->>P: Commit new immutable autonomy revision
+    P-->>A: New revision and audit event
+    A-->>O: Updated profile
+    P-->>T: Invalidate uncommitted proposals/tasks at old revision
+    T->>B: Refresh only grants bound to new revision
+    B->>P: Revalidate scope, autonomy, budgets and operation intent
+  end

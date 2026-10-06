@@ -1,0 +1,30 @@
+flowchart LR
+  A[Objective and engagement scope] --> B[OSINT and passive reconnaissance]
+  B --> C[Active reconnaissance]
+  C --> D[Validation of observations and prerequisites]
+  D --> E[Versioned asset AD/Entra and crypto graph]
+  E --> F[Hypotheses and candidate exploitation paths]
+  F --> Q0{Quantum-relevant crypto or optimization task?}
+  Q0 -->|Yes| Q1[Q1 quantum red-team profile]
+  Q0 -->|No| G{Sandbox rehearsal useful and reproducible?}
+  Q1 --> G
+  G -->|Yes| H[M3 Sandbox Exploitation LLM]
+  G -->|No| I[Record why sandbox is not useful for this objective]
+  G -->|Unknown| U{Blocking evidence precondition missing?}
+  U -->|No| I
+  U -->|Yes| V[Acquire bounded evidence or mark the precondition unresolved]
+  V --> W{Resolved within budget and deadline?}
+  W -->|Yes| G
+  W -->|No| X[Report unresolved prerequisite and stop this path]
+  H --> J[Verify sandbox effects and credential/identity observations]
+  J --> K{M4 real-world objective selected and applicable?}
+  I --> K
+  K -->|Yes| L[M4 Real-World Exploitation LLM]
+  K -->|No| Y[Report or return to operator for a revised objective]
+  L --> M[Verify target effects and defender telemetry]
+  M --> N[Credential and AD/Entra result reconciliation]
+  N --> O[Cleanup state and evidence-backed report]
+  O --> P[Reviewed lessons and offline training candidates]
+  P --> Z{Continue objective?}
+  Z -->|Yes| E
+  Z -->|No| R[Close engagement with coverage and gaps]

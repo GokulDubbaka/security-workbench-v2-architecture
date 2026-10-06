@@ -1,0 +1,22 @@
+sequenceDiagram
+  participant M as Agent or implementer
+  participant R as Candidate registry
+  participant Q as Quarantine build worker
+  participant C as Contract and license checks
+  participant F as Isolated acceptance fixtures
+  participant B as Execution broker
+  M->>R: Needed objective plus pinned candidate identity
+  R->>Q: Fetch source in quarantine with resource caps
+  Q-->>C: Source hashes, SBOM, rights and proposed adapter
+  alt Identity or rights or contract missing
+    C-->>R: Blocked candidate with explicit reason
+  else Candidate admissible for testing
+    C->>F: Built artifact plus effect and verifier contracts
+    F-->>R: Native integration, failure and outcome receipts
+    alt Required fixtures pass
+      R->>R: Signed immutable capability release
+      R->>B: Admit release by digest and supported profile
+    else Missing or failed evidence
+      R-->>M: Not enabled, failed capability remains visible
+    end
+  end

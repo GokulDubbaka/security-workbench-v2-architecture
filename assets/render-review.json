@@ -1,0 +1,112 @@
+{
+  "renderer": "Mermaid10.9.3",
+  "diagrams": 14,
+  "records": [
+    {
+      "id": "design-01",
+      "title": "D01 - AWS architecture and service workflow",
+      "file": "ARCHITECTURE.md",
+      "svg": "design-01.svg",
+      "source": "design-01.mmd"
+    },
+    {
+      "id": "design-02",
+      "title": "D02 — Reconnaissance, validation, exploitation and learning workflow",
+      "file": "SEQUENCES.md",
+      "svg": "design-02.svg",
+      "source": "design-02.mmd"
+    },
+    {
+      "id": "design-03",
+      "title": "D03 — Idempotent submission and durable task execution",
+      "file": "SEQUENCES.md",
+      "svg": "design-03.svg",
+      "source": "design-03.mmd"
+    },
+    {
+      "id": "design-04",
+      "title": "D04 — Six-role reasoning and distinct sandbox/live exploitation",
+      "file": "SEQUENCES.md",
+      "svg": "design-04.svg",
+      "source": "design-04.mmd"
+    },
+    {
+      "id": "design-05",
+      "title": "D05 — Twin construction and separate live validation",
+      "file": "SEQUENCES.md",
+      "svg": "design-05.svg",
+      "source": "design-05.mmd"
+    },
+    {
+      "id": "design-06",
+      "title": "D06 — Dynamic repository and capability onboarding",
+      "file": "SEQUENCES.md",
+      "svg": "design-06.svg",
+      "source": "design-06.mmd"
+    },
+    {
+      "id": "design-07",
+      "title": "D07 — Frontier escalation without transferring authority",
+      "file": "SEQUENCES.md",
+      "svg": "design-07.svg",
+      "source": "design-07.mmd"
+    },
+    {
+      "id": "design-08",
+      "title": "D08 — Reviewed learning and model promotion",
+      "file": "SEQUENCES.md",
+      "svg": "design-08.svg",
+      "source": "design-08.mmd"
+    },
+    {
+      "id": "design-09",
+      "title": "D09 — Ambiguous effects, cancellation and lease expiry",
+      "file": "SEQUENCES.md",
+      "svg": "design-09.svg",
+      "source": "design-09.mmd"
+    },
+    {
+      "id": "design-10",
+      "title": "D10 — Installation restore and stale-authority fencing",
+      "file": "SEQUENCES.md",
+      "svg": "design-10.svg",
+      "source": "design-10.mmd"
+    },
+    {
+      "id": "design-11",
+      "title": "D11 — AD/Entra discovery through exploitation and reporting",
+      "file": "SEQUENCES.md",
+      "svg": "design-11.svg",
+      "source": "design-11.mmd"
+    },
+    {
+      "id": "design-12",
+      "title": "D12 — Idempotent quantum optimization and PQC assessment",
+      "file": "SEQUENCES.md",
+      "svg": "design-12.svg",
+      "source": "design-12.mmd"
+    },
+    {
+      "id": "design-13",
+      "title": "D13 — Autonomy profile update and stale-proposal invalidation",
+      "file": "SEQUENCES.md",
+      "svg": "design-13.svg",
+      "source": "design-13.mmd"
+    },
+    {
+      "id": "design-14",
+      "title": "D14 — Atomic budget reservation, settlement and ambiguous provider usage",
+      "file": "SEQUENCES.md",
+      "svg": "design-14.svg",
+      "source": "design-14.mmd"
+    }
+  ],
+  "browser": {
+    "allImagesLoaded": true,
+    "navigation": true,
+    "zoom": true,
+    "mobileOverflow": false,
+    "errors": []
+  },
+  "operationalQualification": "NOT_RUN"
+}

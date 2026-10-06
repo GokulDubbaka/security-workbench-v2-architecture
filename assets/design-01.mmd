@@ -1,0 +1,31 @@
+flowchart TB
+  U[Operator] --> ALB[ALB and ACM]
+  ALB --> UI[ECS Fargate UI and API]
+  UI --> PG[(RDS PostgreSQL domain ledger and graph)]
+  PG --> OUT[Transactional outbox]
+  OUT --> WF[Temporal on private EC2, separate RDS stores]
+  WF --> AR[Six role runners on ECS Fargate]
+  AR --> MG[EC2 model serving pool]
+  AR --> KR[Scoped knowledge and reviewed memory]
+  AR --> FG[Frontier bridge]
+  FG --> FM[External frontier API]
+  WF --> BRO[Operation and EC2 lifecycle broker]
+  PG --> BRO
+  BRO --> SB[Sandbox EC2 workers]
+  BRO --> LW[M4 real-world exploitation EC2 workers]
+  LW --> ROUTE[External egress enforcement and route]
+  ROUTE --> TARGET[In-scope engagement targets]
+  SB --> S3[(Versioned S3 evidence)]
+  LW --> S3
+  S3 --> VER[Independent verifier and sensor checks]
+  VER --> PG
+  PG --> TWIN[Target graph and self-managed AD twin manifests]
+  TWIN --> SB
+  PG --> REP[Evidence-backed reports]
+  S3 --> DATA[Reviewed learning data]
+  DATA --> TRAIN[Separate EC2 GPU training pool]
+  TRAIN --> REG[Model and capability registry]
+  REG --> MG
+  PG --> QW[Q1 quantum red-team profile within M4]
+  QW --> BR[Optional Amazon Braket tasks]
+  QW --> REP

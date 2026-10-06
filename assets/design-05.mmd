@@ -1,0 +1,24 @@
+sequenceDiagram
+  participant G as Target graph
+  participant T as Twin builder
+  participant B as AWS operation broker
+  participant S as Sandbox
+  participant V as Verifier
+  participant L as Target worker
+  G->>T: Graph revision and approved source or config snapshots
+  T->>T: Manifest, synthetic secrets and property fidelity gaps
+  T->>B: Reserve isolated resources before provisioning
+  B->>S: Launch pinned EC2 images with execution route profile
+  S-->>V: Reproduced property observations
+  V-->>T: Property-level fidelity result
+  alt Relevant properties reproduced
+    B->>S: Execute admitted experiment
+    S-->>V: Sandbox outcome and cleanup evidence
+    V-->>G: Sandbox-only hypothesis evidence
+    G->>B: Request a distinct M4 exploitation operation
+    B->>L: New operation and real-world environment binding
+    L-->>V: Actual target and telemetry evidence
+    V-->>G: Separately verified live outcome
+  else Missing or contradictory fidelity
+    V-->>G: Fidelity gap, no inferred live success
+  end

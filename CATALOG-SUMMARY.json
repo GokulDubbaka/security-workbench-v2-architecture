@@ -1,0 +1,49 @@
+{
+  "date": "2026-10-06",
+  "supplied_entries": 165,
+  "not_unique_repository_count": true,
+  "batches": {
+    "security": {
+      "PRODUCT": 8,
+      "EXCLUDED": 16,
+      "REPLACED": 1,
+      "DEFERRED": 3
+    },
+    "llm": {
+      "TRAINING": 4,
+      "EXCLUDED": 6,
+      "DEFERRED": 3,
+      "HARDWARE_PROFILE": 1,
+      "PRODUCT": 1
+    },
+    "agents": {
+      "EXCLUDED": 34,
+      "PRODUCT": 1,
+      "PROTOCOL_ONLY": 1
+    },
+    "quantum": {
+      "EXCLUDED": 53,
+      "PRODUCT": 1,
+      "DEFERRED": 3,
+      "REFERENCE": 2
+    },
+    "new": {
+      "EXCLUDED": 14,
+      "DEVELOPMENT": 2,
+      "PRODUCT": 7,
+      "DEFERRED": 4
+    }
+  },
+  "all": {
+    "PRODUCT": 18,
+    "EXCLUDED": 123,
+    "REPLACED": 1,
+    "DEFERRED": 13,
+    "TRAINING": 4,
+    "HARDWARE_PROFILE": 1,
+    "PROTOCOL_ONLY": 1,
+    "REFERENCE": 2,
+    "DEVELOPMENT": 2
+  },
+  "additional_infrastructure_and_platforms_counted_separately": true
+}
